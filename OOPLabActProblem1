@@ -1,0 +1,36 @@
+# Problem 1: Mating Game (FLAMES) - OOP Version
+
+class FlamesGame:
+    def __init__(self, name1, name2):
+        self.name1 = name1.replace(" ", "").lower()
+        self.name2 = name2.replace(" ", "").lower()
+
+    def calculate(self):
+        n1, n2 = self.name1, self.name2
+
+        # Remove common letters
+        for ch in n1[:]:
+            if ch in n2:
+                n1 = n1.replace(ch, "", 1)
+                n2 = n2.replace(ch, "", 1)
+
+        total = len(n1) + len(n2)
+
+        if total == 0:
+            return "Not compatible! Single forever </3"
+
+        flames = ["Friendship", "Love", "Affection", "Marriage", "Enemy", "Sibling"]
+        idx = 0
+        while len(flames) > 1:
+            idx = (idx + total - 1) % len(flames)
+            flames.pop(idx)
+
+        return flames[0]
+
+
+# -------- Test Cases --------
+print(FlamesGame("Maria Lopez", "Juan Cruz").calculate())      # Love
+print(FlamesGame("Robert", "Jessica").calculate())             # Enemy
+print(FlamesGame("Anna", "Anna").calculate())                  # Not compatible
+print(FlamesGame("Christopher", "Angelica").calculate())       # Affection
+print(FlamesGame("Michael", "Sarah").calculate())              # Marriage

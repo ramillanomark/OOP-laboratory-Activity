@@ -1,0 +1,36 @@
+# Problem 3: Lottery Game (6/60) - OOP Version
+
+import random
+
+class LotteryGame:
+    def __init__(self):
+        self.winning_numbers = sorted(random.sample(range(1, 61), 6))
+        self.player_numbers = []
+
+    def set_player_numbers(self, numbers):
+        if len(numbers) != 6:
+            raise ValueError("Player must choose exactly 6 numbers.")
+        if any(n < 1 or n > 60 for n in numbers):
+            raise ValueError("Numbers must be between 1 and 60.")
+        if len(set(numbers)) != 6:
+            raise ValueError("Numbers must not be duplicated.")
+        self.player_numbers = sorted(numbers)
+
+    def check_results(self):
+        matches = set(self.player_numbers) & set(self.winning_numbers)
+        count = len(matches)
+        prize = 1_000_000 if count == 6 else count * 1000
+
+        return {
+            "Winning Numbers": self.winning_numbers,
+            "Player Numbers": self.player_numbers,
+            "Matched Numbers": sorted(matches),
+            "Total Matches": count,
+            "Prize": f"₱{prize:,}"
+        }
+
+
+# -------- Test Case --------
+lotto = LotteryGame()
+lotto.set_player_numbers([5, 10, 15, 20, 25, 30])
+print(lotto.check_results())  # Matches and prize will depend on random winning numbers
